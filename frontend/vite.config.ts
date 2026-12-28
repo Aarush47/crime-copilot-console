@@ -7,8 +7,9 @@ import tsconfigPaths from "vite-tsconfig-paths";
 export default defineConfig({
   base: "./",
   build: {
-    outDir: "../backend/client",
-    emptyOutDir: false,
+    // Vercel serves frontend/dist. Catalyst serves backend/client.
+    outDir: process.env.VERCEL ? "dist" : "../backend/client",
+    emptyOutDir: Boolean(process.env.VERCEL),
   },
   plugins: [
     TanStackRouterVite(),
