@@ -92,3 +92,22 @@
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-default) transparent;
 }
+
+/* Darkens the light OpenStreetMap tiles to match the console theme. */
+.dark-map-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.9) saturate(0.3);
+}
+
+.leaflet-container {
+  background: #14191c;
+}
+
+/* Keeps the map credit readable and clear of the zoom buttons. */
+.leaflet-container .leaflet-bottom .leaflet-control-attribution {
+  margin-right: 64px;
+  background: rgb(12 16 19 / 0.75);
+  color: #9aa5a9;
+}
+.leaflet-container .leaflet-bottom .leaflet-control-attribution a {
+  color: #c9d1d4;
+}

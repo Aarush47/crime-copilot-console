@@ -28,30 +28,35 @@ export function MapCanvas() {
     if (!mapDivRef.current || mapRef.current) return;
 
     let map: L.Map | null = null;
+    let cancelled = false;
 
     // Dynamically import Leaflet on the client
     import("leaflet").then((leaflet) => {
       const L = leaflet.default || leaflet;
 
-      if (!mapDivRef.current) return;
+      // The effect may have been cleaned up while Leaflet was loading.
+      if (cancelled || !mapDivRef.current) return;
 
       map = L.map(mapDivRef.current, {
         center: [12.9716, 77.6412],
         zoom: 12,
         zoomControl: false,
-        attributionControl: false, // Hidden to match original console UI
       });
 
-      // Dark Matter tiles by CartoDB (matches the dark console theme nicely)
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd",
-        maxZoom: 20,
+      // OpenStreetMap needs no API key, but its attribution must stay visible.
+      // The dark look comes from .dark-map-tiles in styles.css.
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        className: "dark-map-tiles",
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
 
       mapRef.current = map;
     });
 
     return () => {
+      cancelled = true;
       if (map) {
         map.remove();
         mapRef.current = null;
